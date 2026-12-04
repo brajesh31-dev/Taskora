@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 140 1200 350" width="1200" height="350">
+  <title>Taskora | Browser-based to-do list</title>
+  <rect width="1200" height="630" fill="#20253b"/>
+  <rect x="110" y="215" width="200" height="200" rx="44" fill="#f4f461"/>
+  <path d="M163 316l31 31 64-71" fill="none" stroke="#20253b" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="370" y="322" fill="#fff" font-family="Arial,sans-serif" font-size="110" font-weight="bold">Taskora</text>
+  <text x="377" y="391" fill="#f4f461" font-family="Arial,sans-serif" font-size="39">A browser-based to-do list</text>
+</svg>
