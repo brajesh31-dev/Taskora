@@ -93,7 +93,9 @@ The repository checks source syntax, local references, metadata and browser beha
 GitHub Actions stages the original static application and publishes it directly to GitHub Pages. The deployment workflow checks the live entry point and application assets. See [deployment](docs/deployment.md).
 
 <!-- taskora-status:start -->
-Repository status appears here after the scheduled or manual GitHub Actions update.
+| Stars | Forks | Documentation guides | CI | Pages |
+| ---: | ---: | ---: | --- | --- |
+| 0 | 0 | 11 | success | success |
 <!-- taskora-status:end -->
 
 ## ♿ Accessibility and security
