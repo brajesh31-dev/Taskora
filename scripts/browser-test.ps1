@@ -37,11 +37,36 @@ try {
         return
     }
 
-    foreach ($stage in 'seed', 'restore', 'legacy') {
-        $result = & $chrome @browserArguments '--window-size=500,800' --dump-dom "${uri}?$stage" 2>&1 | Select-String 'data-test-result=' | Select-Object -First 1
-        if ("$result" -notmatch 'data-test-result="PASS"') { throw "Browser test $stage failed. $result" }
-        Write-Host "PASS: browser $stage"
+    # Keep all navigations in one Chrome session to avoid depending on how
+    # quickly different platforms flush a closing browser's storage to disk.
+    $runner = Join-Path $testRoot 'runner.html'
+    @"
+<!doctype html>
+<body data-test-result="No result">
+<iframe title="Taskora browser test" width="320" height="700"></iframe>
+<script>
+const frame = document.querySelector("iframe");
+const stages = ["seed", "restore", "legacy"];
+let index = 0;
+
+addEventListener("message", ({source, data}) => {
+    if (source !== frame.contentWindow || data.stage !== stages[index]) return;
+    if (data.result !== "PASS") {
+        document.body.dataset.testResult = data.stage + ": " + data.result;
+    } else if (++index === stages.length) {
+        document.body.dataset.testResult = "PASS";
+    } else {
+        frame.src = "index.html?" + stages[index];
     }
+});
+frame.src = "index.html?" + stages[index];
+</script>
+"@ | Set-Content -LiteralPath $runner
+    $runnerUri = [uri]::new($runner).AbsoluteUri
+    $result = & $chrome @browserArguments --virtual-time-budget=10000 --dump-dom $runnerUri 2>&1 |
+        Select-String '<body data-test-result=' | Select-Object -First 1
+    if ("$result" -notmatch 'data-test-result="PASS"') { throw "Browser tests failed. $result" }
+    Write-Host 'PASS: browser seed, reload and legacy data'
 } finally {
     $resolved = (Resolve-Path -LiteralPath $testRoot).Path
     $expected = Join-Path ([IO.Path]::GetTempPath()) 'taskora-browser-'
