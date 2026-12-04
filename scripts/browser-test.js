@@ -52,7 +52,7 @@ try {
         check(rows.firstElementChild.textContent === "Old task×" && !rows.querySelector("b"), "legacy text normalized");
     }
 
-    document.body.dataset.testResult = "PASS";
+    parent.postMessage({ stage, result: "PASS" }, "*");
 } catch (error) {
-    document.body.dataset.testResult = error.message;
+    parent.postMessage({ stage, result: error.message }, "*");
 }
