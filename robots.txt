@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /Taskora/
+Sitemap: https://brajesh31-dev.github.io/Taskora/sitemap.xml
