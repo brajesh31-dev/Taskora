@@ -2,5 +2,5 @@ Taskora
 Maintainer: Brajesh Kumar (brajesh31, brajesh31-dev)
 GitHub: https://github.com/brajesh31-dev
 Portfolio and contact: https://brajesh31.com
-Original application credits: Piyush and GeekyHood
+Original application credits and copyright: https://brajesh31-dev.github.io/Taskora/NOTICE.md
 Technology: HTML, CSS, JavaScript and Web Storage
