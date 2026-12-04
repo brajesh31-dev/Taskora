@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 230" role="img" aria-labelledby="title description">
+  <title id="title">Taskora component and data flow</title>
+  <desc id="description">The browser loads HTML and CSS. JavaScript updates the task list and reads and writes browser storage.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#20253b"/>
+    </marker>
+  </defs>
+  <rect width="880" height="230" rx="12" fill="#f2f3f8"/>
+  <g fill="#20253b">
+    <rect x="20" y="91" width="150" height="56" rx="8"/>
+    <rect x="220" y="91" width="160" height="56" rx="8"/>
+    <rect x="430" y="91" width="160" height="56" rx="8"/>
+    <rect x="660" y="30" width="200" height="56" rx="8"/>
+    <rect x="660" y="151" width="200" height="56" rx="8"/>
+  </g>
+  <g fill="#fff" font-family="Arial,sans-serif" font-size="17" text-anchor="middle">
+    <text x="95" y="125">Browser</text><text x="300" y="125">HTML and CSS</text>
+    <text x="510" y="125">JavaScript</text><text x="760" y="64">Task list DOM</text>
+    <text x="760" y="185">Browser localStorage</text>
+  </g>
+  <g stroke="#20253b" stroke-width="3" marker-end="url(#arrow)">
+    <path d="M175 119h39"/><path d="M385 119h39"/><path d="M596 106l58-37"/>
+    <path d="M598 136l56 39" marker-start="url(#arrow)"/>
+  </g>
+</svg>
