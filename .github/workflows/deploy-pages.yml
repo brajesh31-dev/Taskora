@@ -1,0 +1,70 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - style.css
+      - script.js
+      - images/**
+      - assets/favicon.svg
+      - assets/social-preview.png
+      - robots.txt
+      - sitemap.xml
+      - humans.txt
+      - scripts/stage-pages.ps1
+      - .github/workflows/deploy-pages.yml
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  package:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - name: Package original static application
+        shell: pwsh
+        run: ./scripts/stage-pages.ps1 -Destination .pages
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: .pages
+
+  deploy:
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy original app
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Verify live entry point and assets
+        env:
+          SITE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          root="${SITE_URL%/}"
+          for path in "" script.js style.css assets/favicon.svg assets/social-preview.png sitemap.xml robots.txt humans.txt images/yback.jpg images/icon.png.png images/radio-button.png images/check-mark.png; do
+            curl --fail --silent --show-error --location --retry 5 --retry-all-errors --max-time 20 "$root/$path" --output "/tmp/taskora-live"
+            if [ -z "$path" ]; then
+              grep -F '<title>Taskora | To-Do List</title>' /tmp/taskora-live
+            fi
+          done
