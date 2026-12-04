@@ -1,0 +1,10 @@
+name: Documentation correction
+description: Report unclear, inaccurate or missing documentation.
+title: "[Docs] "
+body:
+  - type: textarea
+    id: details
+    attributes:
+      label: Page and suggested correction
+    validations:
+      required: true
