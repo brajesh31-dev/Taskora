@@ -13,6 +13,8 @@ on:
       - robots.txt
       - sitemap.xml
       - humans.txt
+      - NOTICE.md
+      - LICENSE
       - scripts/stage-pages.ps1
       - .github/workflows/deploy-pages.yml
   workflow_dispatch:
@@ -62,9 +64,10 @@ jobs:
           SITE_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
           root="${SITE_URL%/}"
-          for path in "" script.js style.css assets/favicon.svg assets/social-preview.png sitemap.xml robots.txt humans.txt images/yback.jpg images/icon.png.png images/radio-button.png images/check-mark.png; do
+          for path in "" script.js style.css assets/favicon.svg assets/social-preview.png sitemap.xml robots.txt humans.txt NOTICE.md LICENSE images/yback.jpg images/icon.png.png images/radio-button.png images/check-mark.png; do
             curl --fail --silent --show-error --location --retry 5 --retry-all-errors --max-time 20 "$root/$path" --output "/tmp/taskora-live"
             if [ -z "$path" ]; then
               grep -F '<title>Taskora | To-Do List</title>' /tmp/taskora-live
+              grep -F 'Maintained by Brajesh Kumar (brajesh31-dev).' /tmp/taskora-live
             fi
           done
