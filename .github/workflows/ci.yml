@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check JavaScript syntax
+        run: |
+          node --check script.js
+          node --check scripts/browser-test.js
+      - name: Validate static build, documentation links and metadata
+        shell: pwsh
+        run: ./scripts/validate.ps1
+      - name: Test task behavior and basic accessibility in Chrome
+        shell: pwsh
+        run: ./scripts/browser-test.ps1
