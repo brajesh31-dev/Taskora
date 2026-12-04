@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Cite this repository when referring to Taskora."
+title: Taskora
+type: software
+authors:
+  - name: "Piyush and GeekyHood (original application credit)"
+repository-code: https://github.com/brajesh31-dev/Taskora
+url: https://brajesh31-dev.github.io/Taskora/
