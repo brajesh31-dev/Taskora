@@ -1,32 +1,68 @@
-<!-- index.html -->
 <!DOCTYPE html>
-<html lang=" en">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>To do list</title>
+    <meta name="description" content="Taskora is a browser-based to-do list maintained by Brajesh Kumar. Add, complete, reopen and remove tasks stored in your browser.">
+    <meta name="author" content="Brajesh Kumar">
+    <title>Taskora | To-Do List</title>
+    <link rel="canonical" href="https://brajesh31-dev.github.io/Taskora/">
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="images/icon.png.png" sizes="16x16" type="image/x-icon">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Taskora | To-Do List">
+    <meta property="og:description" content="A browser-based to-do list maintained by Brajesh Kumar.">
+    <meta property="og:url" content="https://brajesh31-dev.github.io/Taskora/">
+    <meta property="og:image" content="https://brajesh31-dev.github.io/Taskora/assets/social-preview.png">
+    <meta property="og:image:alt" content="Taskora logo and browser-based to-do list wordmark">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Taskora | To-Do List">
+    <meta name="twitter:description" content="Add, complete and remove tasks in your browser.">
+    <meta name="twitter:image" content="https://brajesh31-dev.github.io/Taskora/assets/social-preview.png">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Person",
+                "@id": "https://brajesh31.com/#person",
+                "name": "Brajesh Kumar",
+                "alternateName": ["brajesh31", "brajesh31-dev"],
+                "url": "https://brajesh31.com",
+                "sameAs": [
+                    "https://github.com/brajesh31-dev",
+                    "https://www.linkedin.com/in/brajesh-kumar-9b58651a8",
+                    "https://www.instagram.com/_brajesh31/",
+                    "https://x.com/lord_Brajesh"
+                ]
+            },
+            {
+                "@type": "SoftwareApplication",
+                "name": "Taskora",
+                "url": "https://brajesh31-dev.github.io/Taskora/",
+                "applicationCategory": "ProductivityApplication",
+                "operatingSystem": "Web browser",
+                "maintainer": {"@id": "https://brajesh31.com/#person"}
+            }
+        ]
+    }
+    </script>
 </head>
 <body>
-    <div class="container">   
+    <main class="container">
         <div class="todo-app">
-            <h1>TO-DO-LIST <img src="images/icon.png.png" alt=""> </h1>
+            <h1>Taskora <img src="images/icon.png.png" alt=""> </h1>
             <div class="row">
-                <input type=" text" id="input-box" placeholder="Add your task">
-                <button onclick="addTask()">Add Task</button>
+                <input type="text" id="input-box" aria-label="Task description" placeholder="Add your task">
+                <button id="add-task">Add Task</button>
             </div>
-            <ul id="list-container">
-                 <!-- <li class="checked">Task 1</li> -->
-            </ul>
+            <ul id="list-container"></ul>
         </div>
-    </div>
-    
-    
+    </main>
+
     <footer>
         <div class="copyright">
-            <p>Copyright 2024 © Piyush. All rights reserved. Made with <i class="fas fa-heart"></i>💛 GeekyHood 
-            </p>
+            <p>Copyright 2024 © Piyush. All rights reserved. Made with <i class="fas fa-heart"></i>💛 GeekyHood</p>
         </div>
     </footer>
     <script src="script.js"></script>
