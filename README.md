@@ -6,7 +6,7 @@
 [![GitHub Pages](https://github.com/brajesh31-dev/Taskora/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/brajesh31-dev/Taskora/actions/workflows/deploy-pages.yml)
 [![Stars](https://img.shields.io/github/stars/brajesh31-dev/Taskora)](https://github.com/brajesh31-dev/Taskora/stargazers)
 
-Taskora is a small to-do list for capturing tasks and tracking completion in one browser. It keeps the original application's yellow task panel, background and pointer controls. Brajesh Kumar maintains the project. See [NOTICE](NOTICE.md) for original attribution.
+Taskora is a small to-do list for capturing tasks and tracking completion in one browser. It keeps the original application's yellow task panel and background, with keyboard access to task actions. Brajesh Kumar maintains the project. See [NOTICE](NOTICE.md) for original attribution.
 
 [Open Taskora](https://brajesh31-dev.github.io/Taskora/) · [Read the user guide](docs/user-guide.md) · [Report an issue](https://github.com/brajesh31-dev/Taskora/issues)
 
@@ -31,9 +31,9 @@ A short list of pending tasks can get lost across notes or tabs. Taskora keeps e
 
 | Action | How it works |
 | --- | --- |
-| Add | Enter text and select **Add Task**. Empty input displays an alert. |
-| Complete or reopen | Select the task row. Completed text is struck through. |
-| Delete | Select **×** at the right edge of a row. |
+| Add | Enter text and select **Add Task** or press Enter in the input. Blank input displays an alert. |
+| Complete or reopen | Select the task row, or focus its task button and press Enter or Space. Completed text is struck through. |
+| Delete | Select **×** at the right edge of a row, or focus the named remove button and press Enter or Space. |
 | Restore | Reopen the page at the same origin in the same browser profile. |
 
 ![Taskora running in Chrome with one completed task and one open task](docs/images/taskora-desktop.png)
@@ -63,7 +63,7 @@ flowchart LR
     Store --> JS
 ```
 
-On startup, JavaScript reads the stored list in an inert template and reconstructs task rows from text and completion state. Each add, toggle or removal serializes the resulting list back to the same key. Storage belongs to the browser origin and profile. Different ports and a local versus hosted URL can show different lists. See the [architecture](docs/architecture.md), [implementation](docs/implementation.md) and [storage guide](docs/storage.md).
+On startup, JavaScript reads the stored list in an inert template and reconstructs task rows from text and completion state. Each add, toggle or removal serializes the resulting list back to the same key. Storage belongs to the browser origin and profile. Different ports and a local versus hosted URL can show different lists. If browser storage is blocked, the list still works in the current tab and warns that changes may be lost. See the [architecture](docs/architecture.md), [implementation](docs/implementation.md) and [storage guide](docs/storage.md).
 
 ## 📁 Repository structure
 
@@ -100,7 +100,7 @@ GitHub Actions stages the original static application and publishes it directly 
 
 ## ♿ Accessibility and security
 
-The task input has an accessible name and, along with **Add Task**, a visible keyboard focus indicator. Completion and removal currently require a pointer. See [accessibility](ACCESSIBILITY.md).
+The task input and each task action have accessible names and visible keyboard focus. Use Enter to add, and Enter or Space on a task or its remove button. See [accessibility](ACCESSIBILITY.md).
 
 Task text stays in browser storage. The hosted page does not use accounts, analytics or an application server. Clearing site data removes saved tasks. See [privacy](PRIVACY.md) and [security reporting](SECURITY.md).
 
