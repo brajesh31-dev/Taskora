@@ -91,7 +91,21 @@ ul li.checked{
 ul li.checked::before{
     background-image: url(images/check-mark.png);
 }
-ul li span{
+.task-toggle{
+    display: block;
+    width: 100%;
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    text-decoration: inherit;
+    overflow-wrap: anywhere;
+}
+.task-remove{
+    padding: 0;
+    background: transparent;
     position: absolute;
     right: 0;
     top: 5px;
@@ -103,7 +117,7 @@ ul li span{
     text-align: center;
     border-radius: 50%;
 }
-ul li span:hover{
+.task-remove:hover{
     background-color: #edeef0;
 }
 
@@ -133,4 +147,10 @@ input:focus-visible,
 button:focus-visible {
     outline: 2px solid #222;
     outline-offset: 2px;
+}
+
+#storage-status:not(:empty) {
+    margin: 0 0 12px;
+    color: #42220c;
+    font-size: 14px;
 }
