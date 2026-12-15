@@ -31,9 +31,15 @@ try {
         window.alert = () => { alerted = true; };
         add("");
         check(alerted && rows.children.length === 0, "empty input validation");
+        alerted = false;
+        add("   ");
+        check(alerted && rows.children.length === 0, "whitespace-only input validation");
 
         add("Review project notes");
-        rows.firstElementChild.click();
+        const toggle = rows.firstElementChild.querySelector(".task-toggle");
+        toggle.focus();
+        toggle.click();
+        check(toggle.getAttribute("aria-pressed") === "true", "completed state is announced");
         add("<b>Prepare slides</b>");
         check(!rows.querySelector("b") && rows.children.length === 2, "literal task text");
     } else if (stage === "restore") {
@@ -42,14 +48,23 @@ try {
         check(rows.lastElementChild.textContent === "<b>Prepare slides</b>×", "saved literal text");
         rows.firstElementChild.click();
         check(!rows.firstElementChild.classList.contains("checked"), "reopen task");
-        rows.firstElementChild.querySelector("span").click();
-        rows.firstElementChild.querySelector("span").click();
+        rows.firstElementChild.querySelector(".task-remove").click();
+        rows.firstElementChild.querySelector(".task-remove").click();
         check(rows.children.length === 0 && localStorage.getItem("data") === "", "delete tasks");
         localStorage.setItem("data", '<li class="Checked checked"><b>Old task</b><span>×</span></li>');
     } else if (stage === "legacy") {
         check(rows.children.length === 1, "legacy row restored");
         check(rows.firstElementChild.classList.contains("checked"), "legacy checked state");
         check(rows.firstElementChild.textContent === "Old task×" && !rows.querySelector("b"), "legacy text normalized");
+        const originalSetItem = Storage.prototype.setItem;
+        try {
+            Storage.prototype.setItem = () => { throw new Error("test storage unavailable"); };
+            add("This tab only");
+            check(rows.lastElementChild.querySelector(".task-toggle").textContent === "This tab only", "list works without saving");
+            check(document.getElementById("storage-status").textContent.includes("may be lost"), "storage failure announced");
+        } finally {
+            Storage.prototype.setItem = originalSetItem;
+        }
     }
 
     parent.postMessage({ stage, result: "PASS" }, "*");
