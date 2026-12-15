@@ -52,10 +52,11 @@
     <main class="container">
         <div class="todo-app">
             <h1>Taskora <img src="images/icon.png.png" alt=""> </h1>
-            <div class="row">
+            <form class="row" id="task-form">
                 <input type="text" id="input-box" aria-label="Task description" placeholder="Add your task">
-                <button id="add-task">Add Task</button>
-            </div>
+                <button type="submit" id="add-task">Add Task</button>
+            </form>
+            <p id="storage-status" role="status"></p>
             <ul id="list-container"></ul>
         </div>
     </main>
