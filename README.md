@@ -95,7 +95,7 @@ GitHub Actions stages the original static application and publishes it directly 
 <!-- taskora-status:start -->
 | Stars | Forks | Documentation guides | CI | Pages |
 | ---: | ---: | ---: | --- | --- |
-| 3 | 0 | 11 | success | success |
+| 0 | 0 | 11 | success | success |
 <!-- taskora-status:end -->
 
 ## ♿ Accessibility and security
